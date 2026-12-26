@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827"><title>P2P Panel Desk | Compliance Review Sandbox</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<header class="top"><div class="brand"><span class="mark">P</span><div><b>P2P Panel Desk</b><small>Compliance Review Sandbox</small></div></div><div class="topright"><span class="sandbox">SANDBOX ONLY</span><button id="logout" class="ghost hidden">Sign out</button></div></header>
+<main class="wrap">
+<section class="warning"><b>DEMO ENVIRONMENT — NO REAL MONEY</b><p>This build does not accept deposits, hold funds, trade crypto, calculate or promise returns, or process withdrawals or payouts. All units shown are fictional and have no monetary value.</p></section>
+<section id="auth" class="authgrid">
+ <div class="intro"><p class="eyebrow">P2P PANEL DESK</p><h1>Account and operations workflow review.</h1><p>A controlled sandbox for reviewing registration, role-based administration, plan catalogue management, demo ledgers and audit events.</p><ul><li>Unique username and email</li><li>Admin-only configuration</li><li>Demo-only transaction records</li><li>PostgreSQL-backed persistence</li></ul></div>
+ <div class="panel"><div class="tabs"><button class="tab active" data-tab="login">Sign in</button><button class="tab" data-tab="register">Create account</button></div>
+ <form id="loginForm"><label>Email or username<input name="login" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="primary">Sign in</button></form>
+ <form id="registerForm" class="hidden"><label>Username<input name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9_]{3,32}" required><small>3–32 letters, numbers or underscores; must be unique.</small></label><label>Email<input name="email" type="email" required maxlength="254"></label><label>Password<input name="password" type="password" minlength="12" maxlength="128" required><small>Use at least 12 characters.</small></label><button class="primary">Create account</button></form><p id="authMsg" class="msg" role="status"></p><p class="muted tiny">Email OTP and password recovery are not enabled in this review build. Do not use production credentials.</p></div>
+</section>
+<section id="app" class="hidden">
+ <div class="welcome"><div><p class="eyebrow">WORKSPACE</p><h1 id="welcomeTitle">Dashboard</h1><p id="welcomeSub" class="muted"></p></div><span class="sandbox">DEMO DATA</span></div>
+ <div class="stats"><article class="stat"><span>Demo balance</span><strong id="balance">0.00</strong><small>Fictional units · no cash value</small></article><article class="stat"><span>Account role</span><strong id="role">User</strong><small>Role-based access control</small></article><article class="stat"><span>Platform status</span><strong>Sandbox</strong><small>Real-money functions disabled</small></article></div>
+ <div class="grid"><section class="panel"><div class="sectionhead"><h2>Plan catalogue</h2><span class="pill">Illustrative only</span></div><div id="plans" class="plans"></div></section><section class="panel"><h2>Recent demo activity</h2><div id="transactions" class="activity muted">No demo transactions yet.</div></section></div>
+ <section id="admin" class="panel hidden"><div class="sectionhead"><div><p class="eyebrow">RESTRICTED</p><h2>Administrator console</h2></div><span class="pill">Admin role required</span></div>
+ <div class="adminGrid"><div><h3>Create plan</h3><form id="planForm"><label>Name<input name="name" required maxlength="60"></label><label>Description<textarea name="description" maxlength="2000"></textarea></label><div class="twocol"><label>Duration (days)<input name="durationDays" type="number" min="1" max="365" value="7" required></label><label>Status<select name="status"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></label></div><div class="twocol"><label>Min demo units<input name="minDemoUnits" type="number" min="0" step="0.01" value="0" required></label><label>Max demo units<input name="maxDemoUnits" type="number" min="0" step="0.01" value="0" required></label></div><button class="primary">Save plan</button></form></div>
+ <div><h3>Users</h3><div id="users" class="scrolllist muted">Loading…</div><h3>Audit trail</h3><div id="audit" class="scrolllist muted">Loading…</div></div></div>
+ <p id="adminMsg" class="msg" role="status"></p></section>
+ <section class="panel notice"><h2>Compliance review notes</h2><p>This software is a technical sandbox, not a legal opinion, regulated-entity approval, payment product or investment service. Before any live launch, obtain jurisdiction-specific legal, tax, privacy, cybersecurity and regulatory review. See <code>docs/</code> in the source package.</p></section>
+</section>
+</main><footer>© P2P Panel Desk · Compliance Review Build v1.0.0 · Sandbox only</footer><script src="/app.js" defer></script>
+</body></html>

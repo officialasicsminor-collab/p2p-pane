@@ -1,0 +1,15 @@
+{
+  "name": "p2p-panel-desk-compliance-review",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compliance-review sandbox MVP for P2P Panel Desk. No real-money, yield, deposit or payout functionality.",
+  "type": "module",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "NODE_ENV=development node server.mjs",
+    "test": "node --test",
+    "check": "node --check server.mjs && node --check public/app.js"
+  },
+  "dependencies": { "pg": "8.16.3" }
+}
